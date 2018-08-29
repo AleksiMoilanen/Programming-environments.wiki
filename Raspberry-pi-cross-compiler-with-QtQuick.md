@@ -53,7 +53,7 @@
 `make install`
 
 ***
-### Modules for QtQuick (~/rapsi/modules)
+### QtQuick Modules (~/rapsi/modules)
 
 `git clone git://code.qt.io/qt/qtdeclarative.git -b 5.8`
 
