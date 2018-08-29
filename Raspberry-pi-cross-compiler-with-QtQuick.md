@@ -74,7 +74,7 @@
 `make install`
 
 ***
-### QtQuick Moduulien lataus ja buildaus (~/rapsi/modules)
+### PC - QtQuick Moduulien lataus ja buildaus (~/rapsi/modules)
 
 `git clone git://code.qt.io/qt/qtdeclarative.git -b 5.8`
 
@@ -109,14 +109,14 @@
 `make install`
 
 ***
-### Qt tiedostojen synkronointi raspille
+### PC - Qt tiedostojen synkronointi raspille - Aina kun asennetaan uusia moduuleja suoritetaan seuraavat komennot
 
 `cd ..`
 
 `rsync -avz qt5pi pi@raspberrypi.local:/usr/local`
 
 ***
-### Muiden moduulien buildaus
+### PC - Muiden moduulien buildaus
 
 `git clone git://code.qt.io/qt/<qt-module>.git -b <qt-version>`
 
