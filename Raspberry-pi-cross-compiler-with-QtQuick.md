@@ -1,5 +1,18 @@
 ### Raspberry pi - päivitys
 
+`sudo rpi-update`
+
+`reboot`
+***
+### Raspberry pi - source listan päivitys
+
+`sudo nano /etc/apt/sources.list`
+
+//ota kommentointi pois riviltä: **deb-src**
+
+***
+### Vaadittujen kirjastojen asennus
+
 `sudo apt-get update`
 
 `sudo apt-get build-dep qt4-x11`
