@@ -11,7 +11,7 @@
 //ota kommentointi pois riviltä: **deb-src**
 
 ***
-### Vaadittujen kirjastojen asennus
+### Raspberry pi - vaadittujen kirjastojen asennus
 
 `sudo apt-get update`
 
