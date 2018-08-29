@@ -53,7 +53,7 @@
 `make install`
 
 ***
-### QtQuick Modules (~/rapsi/modules)
+### QtQuick Moduulit (~/rapsi/modules)
 
 `git clone git://code.qt.io/qt/qtdeclarative.git -b 5.8`
 
@@ -88,12 +88,14 @@
 `make install`
 
 ***
+### Qt tiedostojen synkronointi raspille
+
 `cd ..`
 
 `rsync -avz qt5pi pi@raspberrypi.local:/usr/local`
 
 ***
-### Build other Qt modules 
+### Muiden moduulien buildaus
 
 `git clone git://code.qt.io/qt/<qt-module>.git -b <qt-version>`
 
@@ -107,5 +109,5 @@
 
 `rsync -avz qt5pi pi@raspberrypi.local:/usr/local`
 
-Modules: https://code.qt.io/cgit/
+Moduulit: https://code.qt.io/cgit/
 
