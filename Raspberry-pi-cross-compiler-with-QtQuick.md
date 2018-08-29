@@ -92,7 +92,7 @@
 `rsync -avz qt5pi pi@raspberrypi.local:/usr/local`
 
 ***
-### Build other Qt modules
+### Build other Qt modules 
 
 `git clone git://code.qt.io/qt/<qt-module>.git -b <qt-version>`
 
@@ -105,4 +105,6 @@
 `make install`
 
 `rsync -avz qt5pi pi@raspberrypi.local:/usr/local`
+
+Modules: https://code.qt.io/cgit/
 
