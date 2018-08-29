@@ -1,4 +1,4 @@
-### RPi
+### Raspberry pi - päivitys
 
 `sudo apt-get update`
 
@@ -10,18 +10,22 @@
 
 
 ***
+### Raspberry pi - Qt tiedoston tekeminen
 `sudo mkdir /usr/local/qt5pi`
 
 `sudo chown pi:pi /usr/local/qt5pi`
 ***
-### PC
+### PC - raspi tiedoston teko sekä raspberry tools lataus
 
 `mkdir ~/raspi`
 
 `cd ~/raspi`
 
 `git clone https://github.com/raspberrypi/tools`
+
 ***
+### PC - raspberry pi sysroot kansion synkronointi - Aina kun ladataan uusi lib (kuten WiringPi) niin ajetaan seuraavat komennot  
+
 `mkdir sysroot sysroot/usr sysroot/opt`
 
 `rsync -avz pi@raspberrypi.local:/lib sysroot`
@@ -31,13 +35,17 @@
 `rsync -avz pi@raspberrypi.local:/usr/lib sysroot/usr`
 
 `rsync -avz pi@raspberrypi.local:/opt/vc sysroot/opt`
-***
+
+*** 
 `wget https://raw.githubusercontent.com/riscv/riscv-poky/priv-1.10/scripts/sysroot-relativelinks.py`
 
 `chmod +x sysroot-relativelinks.py`
 
 `./sysroot-relativelinks.py sysroot`
+
 ***
+### PC - QtBase lataus ja buildaus (~/raspi/modules)
+
 `git clone git://code.qt.io/qt/qtbase.git -b <qt-version>`
 
 `cd qtbase`
@@ -53,7 +61,7 @@
 `make install`
 
 ***
-### QtQuick Moduulit (~/rapsi/modules)
+### QtQuick Moduulien lataus ja buildaus (~/rapsi/modules)
 
 `git clone git://code.qt.io/qt/qtdeclarative.git -b 5.8`
 
