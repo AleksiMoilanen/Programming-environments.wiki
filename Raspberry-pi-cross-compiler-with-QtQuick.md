@@ -53,6 +53,7 @@
 `make install`
 
 ***
+### Modules for QtQuick:
 
 `git clone git://code.qt.io/qt/qtdeclarative.git -b 5.8`
 
@@ -64,6 +65,7 @@
 
 `make install`
 
+
 `git clone git://code.qt.io/qt/qtquickcontrols.git -b 5.8`
 
 `cd qtquickcontrols/`
@@ -73,6 +75,7 @@
 `make -jx`
 
 `make install`
+
 
 `git clone git://code.qt.io/qt/qtquickcontrols2.git -b 5.8`
 
