@@ -53,7 +53,7 @@
 `make install`
 
 ***
-### Modules for QtQuick:
+### Modules for QtQuick (~/rapsi/modules)
 
 `git clone git://code.qt.io/qt/qtdeclarative.git -b 5.8`
 
@@ -86,8 +86,6 @@
 `make -jx`
 
 `make install`
-
-+ QtCharts jos piirrät jtn
 
 ***
 `cd ..`
