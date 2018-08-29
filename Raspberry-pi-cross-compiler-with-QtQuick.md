@@ -1,0 +1,108 @@
+### RPi
+
+`sudo apt-get update`
+
+`sudo apt-get build-dep qt4-x11`
+
+`sudo apt-get build-dep libqt5gui5`
+
+`sudo apt-get install libudev-dev libinput-dev libts-dev libxcb-xinerama0-dev libxcb-xinerama0`
+
+
+***
+`sudo mkdir /usr/local/qt5pi`
+
+`sudo chown pi:pi /usr/local/qt5pi`
+***
+### PC
+
+`mkdir ~/raspi`
+
+`cd ~/raspi`
+
+`git clone https://github.com/raspberrypi/tools`
+***
+`mkdir sysroot sysroot/usr sysroot/opt`
+
+`rsync -avz pi@raspberrypi.local:/lib sysroot`
+
+`rsync -avz pi@raspberrypi.local:/usr/include sysroot/usr`
+
+`rsync -avz pi@raspberrypi.local:/usr/lib sysroot/usr`
+
+`rsync -avz pi@raspberrypi.local:/opt/vc sysroot/opt`
+***
+`wget https://raw.githubusercontent.com/riscv/riscv-poky/priv-1.10/scripts/sysroot-relativelinks.py`
+
+`chmod +x sysroot-relativelinks.py`
+
+`./sysroot-relativelinks.py sysroot`
+***
+`git clone git://code.qt.io/qt/qtbase.git -b <qt-version>`
+
+`cd qtbase`
+
+`./configure -release -opengl es2 -device linux-rpi3-g++ -device-option CROSS_COMPILE=~/raspi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf-'' -sysroot ~/raspi/sysroot -opensource -confirm-license -make libs -prefix /usr/local/qt5pi -extprefix ~/raspi/qt5pi -hostprefix ~/raspi/qt5 -no-use-gold-linker -v`
+
+> qt-versio 5.8 <- -device linux-rpi3-g++
+
+> qt-versio 5.8 -> -device linux-rasp-pi3-g++  //5.8 -> versioissa vielä make erroreita!
+
+`make -jx`
+
+`make install`
+
+***
+
+`git clone git://code.qt.io/qt/qtdeclarative.git -b 5.8`
+
+`cd qtdeclarative/`
+
+`~/raspi/qt5/bin/qmake`
+
+`make -jx`
+
+`make install`
+
+`git clone git://code.qt.io/qt/qtquickcontrols.git -b 5.8`
+
+`cd qtquickcontrols/`
+
+`~/raspi/qt5/bin/qmake -r`
+
+`make -jx`
+
+`make install`
+
+`git clone git://code.qt.io/qt/qtquickcontrols2.git -b 5.8`
+
+`cd qtquickcontrols2/`
+
+`~/raspi/qt5/bin/qmake -r`
+
+`make -jx`
+
+`make install`
+
++ QtCharts jos piirrät jtn
+
+***
+`cd ..`
+
+`rsync -avz qt5pi pi@raspberrypi.local:/usr/local`
+
+***
+### Build other Qt modules
+
+`git clone git://code.qt.io/qt/<qt-module>.git -b <qt-version>`
+
+`cd <qt-module>`
+
+`~/raspi/qt5/bin/qmake -r`
+
+`make`
+
+`make install`
+
+`rsync -avz qt5pi pi@raspberrypi.local:/usr/local`
+
