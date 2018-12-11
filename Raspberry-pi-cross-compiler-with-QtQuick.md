@@ -63,13 +63,15 @@
 
 `cd qtbase`
 
+### Qt versio < 5.8:
+
 `./configure -release -opengl es2 -device linux-rpi3-g++ -device-option CROSS_COMPILE=~/raspi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf-'' -sysroot ~/raspi/sysroot -opensource -confirm-license -make libs -prefix /usr/local/qt5pi -extprefix ~/raspi/qt5pi -hostprefix ~/raspi/qt5 -no-use-gold-linker -v`
 
-> qt-versio 5.8 <- -device linux-rpi3-g++
+### Qt versio > 5.8
 
-> qt-versio 5.8 -> -device linux-rasp-pi3-g++  //5.8 -> versioissa vielä make erroreita!
+`./configure -release -opengl es2 -device linux-rasp-pi3-g++ -device-option CROSS_COMPILE=~/raspi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf- -sysroot ~/raspi/sysroot -opensource -confirm-license -make libs -prefix /usr/local/qt5pi -extprefix ~/raspi/qt5pi -hostprefix ~/raspi/qt5  -no-use-gold-linker -v -no-gbm`
 
-`make -jx`
+`make -jX`
 
 `make install`
 
