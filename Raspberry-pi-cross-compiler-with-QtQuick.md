@@ -87,7 +87,7 @@
 ***
 ### PC - QtQuick Moduulien lataus ja buildaus (~/rapsi/modules)
 
-`git clone git://code.qt.io/qt/qtdeclarative.git -b 5.8`
+`git clone git://code.qt.io/qt/qtdeclarative.git -b <qt-version>`
 
 `cd qtdeclarative/`
 
@@ -97,8 +97,9 @@
 
 `make install`
 
+### Seuraavat moduulit tarvittavia vain < 5.8 versiolla:
 
-`git clone git://code.qt.io/qt/qtquickcontrols.git -b 5.8`
+`git clone git://code.qt.io/qt/qtquickcontrols.git -b <qt-version>`
 
 `cd qtquickcontrols/`
 
@@ -109,7 +110,7 @@
 `make install`
 
 
-`git clone git://code.qt.io/qt/qtquickcontrols2.git -b 5.8`
+`git clone git://code.qt.io/qt/qtquickcontrols2.git -b <qt-version>`
 
 `cd qtquickcontrols2/`
 
