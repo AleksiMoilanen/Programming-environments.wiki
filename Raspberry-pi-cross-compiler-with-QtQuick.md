@@ -1,17 +1,17 @@
-### Raspberry pi - päivitys
+## Raspberry pi - päivitys
 
 `sudo rpi-update`
 
 `reboot`
 ***
-### Raspberry pi - source listan päivitys
+## Raspberry pi - source listan päivitys
 
 `sudo nano /etc/apt/sources.list`
 
 **Ota kommentointi pois riviltä: **deb-src****
 
 ***
-### Raspberry pi - vaadittujen kirjastojen asennus
+## Raspberry pi - vaadittujen kirjastojen asennus
 
 `sudo apt-get update`
 
@@ -23,7 +23,7 @@
 
 
 ***
-### Raspberry pi - Qt kansion tekeminen
+## Raspberry pi - Qt kansion tekeminen
 `sudo mkdir /usr/local/qt5pi`
 
 `sudo chown pi:pi /usr/local/qt5pi`
@@ -37,7 +37,7 @@
 `git clone https://github.com/raspberrypi/tools`
 
 ***
-### PC - Raspberry Pi:n sysroot kansion synkronointi - Huom! Aina kun ladataan uusi lib (kuten WiringPi) niin ajetaan seuraavat komennot  
+## PC - Raspberry Pi:n sysroot kansion synkronointi - Huom! Aina kun ladataan uusi lib (kuten WiringPi) niin ajetaan seuraavat komennot  
 
 `mkdir sysroot sysroot/usr sysroot/opt`
 
@@ -57,7 +57,7 @@
 `./sysroot-relativelinks.py sysroot`
 
 ***
-### PC - QtBase tiedostojen lataus ja buildaus Qt versiolla < 5.8 (~/raspi/modules)
+## PC - QtBase tiedostojen lataus ja buildaus Qt versiolla < 5.8 (~/raspi/modules)
 
 `git clone git://code.qt.io/qt/qtbase.git -b <qt-version>`
 
@@ -70,7 +70,7 @@
 `make install`
 
 
-### PC - QtBase tiedostojen lataus ja buildaus Qt versiolla > 5.8 (~/raspi/modules)
+## PC - QtBase tiedostojen lataus ja buildaus Qt versiolla > 5.8 (~/raspi/modules)
 
 `git clone git://code.qt.io/qt/qtbase.git -b <qt-version>`
 
@@ -85,7 +85,7 @@
 `make install`
 
 ***
-### PC - QtQuick Moduulien lataus ja buildaus (~/rapsi/modules)
+## PC - QtQuick Moduulien lataus ja buildaus (~/rapsi/modules)
 
 `git clone git://code.qt.io/qt/qtdeclarative.git -b <qt-version>`
 
@@ -120,12 +120,12 @@
 `make install`
 
 ***
-### PC - Qt tiedostojen synkronointi Raspille - Huom! Aina kun asennetaan uusia moduuleja suoritetaan seuraavat komennot:
+## PC - Qt tiedostojen synkronointi Raspille - Huom! Aina kun asennetaan uusia moduuleja suoritetaan seuraavat komennot: (~/raspi)
 
 `rsync -avz qt5pi pi@raspberrypi.local:/usr/local`
 
 ***
-### PC - Muiden moduulien buildaus
+## PC - Muiden moduulien buildaus
 
 `git clone git://code.qt.io/qt/<qt-module>.git -b <qt-version>`
 
