@@ -122,8 +122,6 @@ Korvaa tiedoston /raspi/modules/qtbase/mkspecs/devices/linux-rasp-pi3-g++/qmake.
 ***
 ### PC - Qt tiedostojen synkronointi raspille - Aina kun asennetaan uusia moduuleja suoritetaan seuraavat komennot
 
-`cd ..`
-
 `rsync -avz qt5pi pi@raspberrypi.local:/usr/local`
 
 ***
