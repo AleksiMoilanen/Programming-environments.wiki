@@ -1,1 +1,1 @@
-Welcome to the Kaatopaikka wiki!
+Welcome to the wiki!
