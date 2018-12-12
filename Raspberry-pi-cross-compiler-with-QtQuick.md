@@ -97,13 +97,12 @@
 
 `make install`
 
-### Seuraavat moduulit tarvittavia vain < 5.8 versiolla:
 
 `git clone git://code.qt.io/qt/qtquickcontrols.git -b <qt-version>`
 
 `cd qtquickcontrols/`
 
-`~/raspi/qt5/bin/qmake -r`
+`~/raspi/qt5/bin/qmake`
 
 `make -j3`
 
@@ -114,7 +113,7 @@
 
 `cd qtquickcontrols2/`
 
-`~/raspi/qt5/bin/qmake -r`
+`~/raspi/qt5/bin/qmake`
 
 `make -j3`
 
@@ -132,7 +131,7 @@
 
 `cd <qt-module>`
 
-`~/raspi/qt5/bin/qmake -r`
+`~/raspi/qt5/bin/qmake`
 
 `make`
 
