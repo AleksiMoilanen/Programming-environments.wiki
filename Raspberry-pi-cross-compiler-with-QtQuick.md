@@ -57,17 +57,26 @@
 `./sysroot-relativelinks.py sysroot`
 
 ***
-### PC - QtBase lataus ja buildaus (~/raspi/modules)
+### PC - QtBase lataus ja buildaus Qt versio < 5.8 (~/raspi/modules)
 
 `git clone git://code.qt.io/qt/qtbase.git -b <qt-version>`
 
 `cd qtbase`
 
-### Qt versio < 5.8:
-
 `./configure -release -opengl es2 -device linux-rpi3-g++ -device-option CROSS_COMPILE=~/raspi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf-'' -sysroot ~/raspi/sysroot -opensource -confirm-license -make libs -prefix /usr/local/qt5pi -extprefix ~/raspi/qt5pi -hostprefix ~/raspi/qt5 -no-use-gold-linker -v`
 
-### Qt versio > 5.8
+`make -jX`
+
+`make install`
+
+
+### PC - QtBase lataus ja buildaus Qt versio > 5.8 (~/raspi/modules)
+
+`git clone git://code.qt.io/qt/qtbase.git -b <qt-version>`
+
+`cd qtbase`
+
+Korvaa tiedoston /raspi/modules/qtbase/mkspecs/devices/linux-rasp-pi3-g++/qmake.conf sisältö
 
 `./configure -release -opengl es2 -device linux-rasp-pi3-g++ -device-option CROSS_COMPILE=~/raspi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf- -sysroot ~/raspi/sysroot -opensource -confirm-license -make libs -prefix /usr/local/qt5pi -extprefix ~/raspi/qt5pi -hostprefix ~/raspi/qt5  -no-use-gold-linker -v -no-gbm`
 
