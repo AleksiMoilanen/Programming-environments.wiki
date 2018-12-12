@@ -8,7 +8,7 @@
 
 `sudo nano /etc/apt/sources.list`
 
-//ota kommentointi pois riviltä: **deb-src**
+**Ota kommentointi pois riviltä: **deb-src****
 
 ***
 ### Raspberry pi - vaadittujen kirjastojen asennus
@@ -23,12 +23,12 @@
 
 
 ***
-### Raspberry pi - Qt tiedoston tekeminen
+### Raspberry pi - Qt kansion tekeminen
 `sudo mkdir /usr/local/qt5pi`
 
 `sudo chown pi:pi /usr/local/qt5pi`
 ***
-### PC - raspi tiedoston teko sekä raspberry tools lataus
+### PC - raspi kansion luonti sekä raspberry toolsin lataus
 
 `mkdir ~/raspi`
 
@@ -37,7 +37,7 @@
 `git clone https://github.com/raspberrypi/tools`
 
 ***
-### PC - raspberry pi sysroot kansion synkronointi - Aina kun ladataan uusi lib (kuten WiringPi) niin ajetaan seuraavat komennot  
+### PC - Raspberry Pi:n sysroot kansion synkronointi - Huom! Aina kun ladataan uusi lib (kuten WiringPi) niin ajetaan seuraavat komennot  
 
 `mkdir sysroot sysroot/usr sysroot/opt`
 
@@ -57,7 +57,7 @@
 `./sysroot-relativelinks.py sysroot`
 
 ***
-### PC - QtBase lataus ja buildaus Qt versio < 5.8 (~/raspi/modules)
+### PC - QtBase tiedostojen lataus ja buildaus Qt versiolla < 5.8 (~/raspi/modules)
 
 `git clone git://code.qt.io/qt/qtbase.git -b <qt-version>`
 
@@ -65,22 +65,22 @@
 
 `./configure -release -opengl es2 -device linux-rpi3-g++ -device-option CROSS_COMPILE=~/raspi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf-'' -sysroot ~/raspi/sysroot -opensource -confirm-license -make libs -prefix /usr/local/qt5pi -extprefix ~/raspi/qt5pi -hostprefix ~/raspi/qt5 -no-use-gold-linker -v`
 
-`make -jX`
+`make -j3`
 
 `make install`
 
 
-### PC - QtBase lataus ja buildaus Qt versio > 5.8 (~/raspi/modules)
+### PC - QtBase tiedostojen lataus ja buildaus Qt versiolla > 5.8 (~/raspi/modules)
 
 `git clone git://code.qt.io/qt/qtbase.git -b <qt-version>`
 
 `cd qtbase`
 
-Korvaa tiedoston /raspi/modules/qtbase/mkspecs/devices/linux-rasp-pi3-g++/qmake.conf sisältö
+**Korvaa tiedosto _~/qtbase/mkspecs/devices/linux-rasp-pi3-g++/qmake.conf_ tiedostolla: [qmake.conf](https://github.com/AleksiMoilanen/Programming-environments/blob/master/Raspberry%20pi%20-%20Qt%20Cross%20compiler/qmake.conf)**
 
-`./configure -release -opengl es2 -device linux-rasp-pi3-g++ -device-option CROSS_COMPILE=~/raspi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf- -sysroot ~/raspi/sysroot -opensource -confirm-license -make libs -prefix /usr/local/qt5pi -extprefix ~/raspi/qt5pi -hostprefix ~/raspi/qt5  -no-use-gold-linker -v -no-gbm`
+`./configure -release -opengl es2 -device linux-rasp-pi3-g++ -device-option CROSS_COMPILE=~/raspi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf- -sysroot ~/raspi/sysroot -opensource -confirm-license -make libs -prefix /usr/local/qt5pi -extprefix ~/raspi/qt5pi -hostprefix ~/raspi/qt5 -no-use-gold-linker -v -no-gbm`
 
-`make -jX`
+`make -j3`
 
 `make install`
 
@@ -93,7 +93,7 @@ Korvaa tiedoston /raspi/modules/qtbase/mkspecs/devices/linux-rasp-pi3-g++/qmake.
 
 `~/raspi/qt5/bin/qmake`
 
-`make -jx`
+`make -j3`
 
 `make install`
 
@@ -104,7 +104,7 @@ Korvaa tiedoston /raspi/modules/qtbase/mkspecs/devices/linux-rasp-pi3-g++/qmake.
 
 `~/raspi/qt5/bin/qmake -r`
 
-`make -jx`
+`make -j3`
 
 `make install`
 
@@ -115,12 +115,12 @@ Korvaa tiedoston /raspi/modules/qtbase/mkspecs/devices/linux-rasp-pi3-g++/qmake.
 
 `~/raspi/qt5/bin/qmake -r`
 
-`make -jx`
+`make -j3`
 
 `make install`
 
 ***
-### PC - Qt tiedostojen synkronointi raspille - Aina kun asennetaan uusia moduuleja suoritetaan seuraavat komennot
+### PC - Qt tiedostojen synkronointi Raspille - Huom! Aina kun asennetaan uusia moduuleja suoritetaan seuraavat komennot:
 
 `rsync -avz qt5pi pi@raspberrypi.local:/usr/local`
 
