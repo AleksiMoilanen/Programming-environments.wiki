@@ -50,8 +50,7 @@
 `rsync -avz pi@raspberrypi.local:/opt/vc sysroot/opt`
 
 *** 
-`wget https://raw.githubusercontent.com/riscv/riscv-poky/priv-1.10/scripts/sysroot-relativelinks.py`
-
+`wget https://raw.githubusercontent.com/Kukkimonsuta/rpi-buildqt/master/scripts/utils/sysroot-relativelinks.py`
 `chmod +x sysroot-relativelinks.py`
 
 `./sysroot-relativelinks.py sysroot`
