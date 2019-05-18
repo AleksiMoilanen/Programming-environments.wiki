@@ -51,6 +51,7 @@
 
 *** 
 `wget https://raw.githubusercontent.com/Kukkimonsuta/rpi-buildqt/master/scripts/utils/sysroot-relativelinks.py`
+
 `chmod +x sysroot-relativelinks.py`
 
 `./sysroot-relativelinks.py sysroot`
