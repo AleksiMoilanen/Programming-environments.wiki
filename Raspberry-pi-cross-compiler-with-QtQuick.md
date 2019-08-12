@@ -141,3 +141,8 @@
 
 Moduulit: https://code.qt.io/cgit/
 
+***
+
+## ERROR - QtFontDatabase: Cannot find font directory /usr/local/qt5pi/lib/fonts
+
+`ln -snf /usr/share/fonts/truetype/dejavu /usr/local/qt5pi/lib/fonts`
