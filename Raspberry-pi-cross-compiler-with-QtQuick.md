@@ -28,6 +28,27 @@
 
 `sudo chown pi:pi /usr/local/qt5pi`
 ***
+
+## Raspberry pi - EGL kirjastojen korjaus
+
+`sudo mv /usr/lib/arm-linux-gnueabihf/libEGL.so.1.0.0 /usr/lib/arm-linux-gnueabihf/libEGL.so.1.0.0_backup`
+
+`sudo mv /usr/lib/arm-linux-gnueabihf/libGLESv2.so.2.0.0 /usr/lib/arm-linux-gnueabihf/libGLESv2.so.2.0.0_backup`
+
+`sudo ln -s /opt/vc/lib/libEGL.so /usr/lib/arm-linux-gnueabihf/libEGL.so.1.0.0`
+
+`sudo ln -s /opt/vc/lib/libGLESv2.so /usr/lib/arm-linux-gnueabihf/libGLESv2.so.2.0.0`
+
+`sudo ln -s /opt/vc/lib/libbrcmEGL.so /opt/vc/lib/libEGL.so`
+
+`sudo ln -s /opt/vc/lib/libbrcmGLESv2.so /opt/vc/lib/libGLESv2.so`
+
+`sudo ln -s /opt/vc/lib/libEGL.so /opt/vc/lib/libEGL.so.1`
+
+`sudo ln -s /opt/vc/lib/libGLESv2.so /opt/vc/lib/libGLESv2.so.2`
+
+***
+
 ### PC - raspi kansion luonti sekä raspberry toolsin lataus
 
 `mkdir ~/raspi`
